@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | UI/UX Pro Max | `.claude/skills/ui-ux-pro-max/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 2.15.0（commit `8dcc92c`，2026-11-30） | MIT（見該資料夾 LICENSE） |
 | Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.12.1（commit `e133001`，2026-11-30） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
+| Emil Kowalski Skills（5 個） | `.claude/skills/emil-design-eng/`、`gestures/`、`mobile-native/`、`review-animations/`、`choreograph/` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | commit `cdc447a`（2026-11-29） | MIT（見 `.claude/skills/LICENSE-emil-skills`） |
 
 ## UI/UX Pro Max 精簡說明
 
@@ -26,6 +27,18 @@
   - `scripts/impeccable` 啟動器會從 `github.com/pbakaus/impeccable/releases` 下載輔助程式，並以 `scripts/engine-checksums.txt` 的 SHA-256 核對，不符就不執行。下載失敗時技能會改為直接讀文件，核心功能仍可用。
   - `scripts/live-browser*.js` 只連本機 localhost，且有 token 驗證。
   - 未發現把資料往外傳送的程式碼。
+
+## Emil Kowalski Skills 說明
+
+- 原套件共 19 個 skill，只挑 5 個動效／手機互動相關的：
+  - `emil-design-eng`：主技能，介面細節與動畫決策
+  - `gestures`：拖曳、滑動、抽屜等手勢
+  - `mobile-native`：讓網頁在手機上更像原生 App
+  - `review-animations`：依 `STANDARDS.md` 審查動畫
+  - `choreograph`：多元素依序進場的編排（另兩個 skill 會引用它）
+- 未修改任何原始檔內容。
+- 全部是 Markdown 文件，沒有可執行程式。
+- 注意：`gestures` 預設建議用 React 套件（Base UI Drawer），也會引用未收錄的 `pick-ui-library`。單一 HTML 檔的專案使用時，請交代「不用套件、自己寫」。
 
 ## 更新方式
 
