@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>reveal.js 示範簡報</title>
+<!-- reveal.js 6.0.2（MIT），固定版本＋SRI 雜湊，檔案被竄改時瀏覽器會拒絕載入 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css" integrity="sha384-eEwBkZrOoy1kAZn00sDVAezj2h5GAr6zv/XHy9KFt+7ios1iEkSMZObfrISpChg5" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css" integrity="sha384-rKClnwfQQ2b7LYSOAhRvm5m4LS7QKciQTAXBpVvr30y6oGB+ZBBXlpDnvFqlv5Eu" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/white.css" integrity="sha384-mv3Y0H5n8472T1BQuY9XMHybGOexwQDCLt0bFy1NGtTgYtpyCqrvQQLfDyGLqEyS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/highlight/monokai.css" integrity="sha384-0rrWATPYzlkqxkUhsXu1QkrO6K3rq4d6FqJQhcCJ7jQcZhb6plkpODMjpoiAYidE" crossorigin="anonymous">
+<style>
+/* 中文字型與配色（只用系統字型，不另外載入外部字型） */
+.reveal{
+  --r-main-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --r-heading-font:var(--r-main-font);
+  --r-heading-text-transform:none;
+  --r-heading-font-weight:700;
+  --r-main-font-size:36px;
+  --r-link-color:#0b6e4f;
+  --r-link-color-hover:#08513a;
+  --r-selection-background-color:#0b6e4f;
+}
+.reveal h1,.reveal h2,.reveal h3{letter-spacing:0;line-height:1.2}
+.reveal .accent{color:#0b6e4f}
+.reveal .muted{color:#6b6b6b;font-size:.7em}
+.reveal .tag{display:inline-block;padding:.15em .6em;border-radius:.4em;background:#e6f2ed;color:#0b6e4f;font-size:.55em;font-weight:700}
+.reveal ul{line-height:1.6}
+.reveal kbd{font:inherit;font-size:.8em;padding:.05em .45em;border:2px solid #bbb;border-bottom-width:4px;border-radius:.3em;background:#fafafa;color:#333}
+/* 自動動畫示範的方塊 */
+.reveal .box{display:inline-flex;align-items:center;justify-content:center;width:160px;height:160px;border-radius:24px;color:#fff;font-weight:700;margin:12px}
+.reveal .b1{background:#0b6e4f}.reveal .b2{background:#e4572e}.reveal .b3{background:#2e5aa7}
+/* 圖片留白框：請自行放入圖片 */
+.reveal .img-slot{display:flex;align-items:center;justify-content:center;width:70%;height:300px;margin:0 auto;border:4px dashed #b5b5b5;border-radius:16px;color:#8a8a8a;font-size:.7em}
+.reveal pre{width:100%;font-size:.62em;box-shadow:none}
+.reveal pre code{max-height:420px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1. 封面 -->
+<section data-background-color="#0b6e4f">
+  <h1 style="color:#fff">reveal.js 示範簡報</h1>
+  <p style="color:#d7eee5">用網頁做簡報：瀏覽器打開就能播</p>
+  <p style="color:#d7eee5;font-size:.6em">按 <kbd>→</kbd> 或 <kbd>空白鍵</kbd> 下一頁，按 <kbd>Esc</kbd> 看全部投影片</p>
+  <aside class="notes">這是講者備註：只有講者畫面看得到，觀眾看不到。</aside>
+</section>
+
+<!-- 2. 左右翻頁 -->
+<section>
+  <span class="tag">功能 1</span>
+  <h2>左右翻頁</h2>
+  <p>每一個 <code>&lt;section&gt;</code> 就是一頁投影片</p>
+  <ul>
+    <li>鍵盤：<kbd>←</kbd> <kbd>→</kbd></li>
+    <li>手機：左右滑動</li>
+    <li>右下角箭頭也可以點</li>
+  </ul>
+</section>
+
+<!-- 3. 往下展開的子頁 -->
+<section>
+  <section>
+    <span class="tag">功能 2</span>
+    <h2>往下展開的子頁</h2>
+    <p>主題放在橫向，細節往下放</p>
+    <p class="muted">按 <kbd>↓</kbd> 看子頁 ↓</p>
+  </section>
+  <section>
+    <h3>子頁 2-1</h3>
+    <p>例如：主頁是「請假規定」，子頁放「特休」「病假」細節</p>
+  </section>
+  <section>
+    <h3>子頁 2-2</h3>
+    <p>做法：把多個 <code>&lt;section&gt;</code> 包在同一個 <code>&lt;section&gt;</code> 裡</p>
+  </section>
+</section>
+
+<!-- 4. 逐項出現 -->
+<section>
+  <span class="tag">功能 3</span>
+  <h2>逐項出現</h2>
+  <ul>
+    <li class="fragment">第一點：先出現</li>
+    <li class="fragment">第二點：再出現</li>
+    <li class="fragment highlight-green">第三點：出現後變色</li>
+    <li class="fragment fade-up">第四點：由下往上淡入</li>
+  </ul>
+  <p class="muted fragment">做法：在元素加上 class="fragment"</p>
+</section>
+
+<!-- 5. Markdown -->
+<section data-markdown>
+  <textarea data-template>
+<span class="tag">功能 4</span>
+
+## 用 Markdown 寫投影片
+
+- 不用寫 HTML 標籤
+- **粗體**、*斜體*、清單都可以
+- 適合內容多、常修改的教材
+
+| 項目 | 說明 |
+|---|---|
+| 標題 | 用 `##` |
+| 清單 | 用 `-` |
+  </textarea>
+</section>
+
+<!-- 6. 程式碼標示 -->
+<section>
+  <span class="tag">功能 5</span>
+  <h2>程式碼區塊</h2>
+  <pre><code class="language-html" data-trim data-line-numbers="1-3|2|4-6">
+&lt;section&gt;
+  &lt;h2&gt;投影片標題&lt;/h2&gt;
+&lt;/section&gt;
+&lt;section data-background-color="#0b6e4f"&gt;
+  &lt;h2&gt;換背景色的投影片&lt;/h2&gt;
+&lt;/section&gt;
+  </code></pre>
+  <p class="muted">按 <kbd>→</kbd> 會依序標示不同行</p>
+</section>
+
+<!-- 7. 自動動畫 -->
+<section data-auto-animate>
+  <span class="tag">功能 6</span>
+  <h2>自動動畫</h2>
+  <div>
+    <div class="box b1" data-id="b1">A</div>
+    <div class="box b2" data-id="b2">B</div>
+    <div class="box b3" data-id="b3">C</div>
+  </div>
+</section>
+<section data-auto-animate>
+  <span class="tag">功能 6</span>
+  <h2>自動動畫</h2>
+  <div>
+    <div class="box b3" data-id="b3" style="width:260px">C</div>
+    <div class="box b1" data-id="b1" style="border-radius:50%">A</div>
+    <div class="box b2" data-id="b2" style="height:100px">B</div>
+  </div>
+  <p class="muted">兩頁都加 data-auto-animate，相同 data-id 的元素會自動移動、變形</p>
+</section>
+
+<!-- 8. 背景色 -->
+<section data-background-gradient="linear-gradient(135deg,#0b6e4f,#2e5aa7)">
+  <span class="tag" style="background:#fff">功能 7</span>
+  <h2 style="color:#fff">換背景</h2>
+  <p style="color:#eef">單一頁可以設背景色、漸層、圖片或影片</p>
+  <p style="color:#dde;font-size:.6em">data-background-color／data-background-gradient／data-background-image</p>
+</section>
+
+<!-- 9. 燈箱：圖片位置留白 -->
+<section>
+  <span class="tag">功能 8</span>
+  <h2>圖片燈箱（點圖放大）</h2>
+  <div class="img-slot">圖片位置（請自行放入圖片）</div>
+  <p class="muted">放圖後在 &lt;img&gt; 加上 data-preview-image，點擊就會全螢幕放大</p>
+</section>
+
+<!-- 10. 講者備註與 PDF -->
+<section>
+  <span class="tag">功能 9</span>
+  <h2>講者備註與 PDF 匯出</h2>
+  <ul>
+    <li>講者備註：按 <kbd>S</kbd> 開講者畫面（需用本機網頁伺服器開啟）</li>
+    <li>匯出 PDF：網址加上 <code>?print-pdf</code>，再用瀏覽器「列印 → 另存為 PDF」</li>
+    <li>總覽：按 <kbd>Esc</kbd> 或 <kbd>O</kbd></li>
+    <li>全螢幕：按 <kbd>F</kbd></li>
+  </ul>
+  <aside class="notes">講者備註寫在 aside class="notes" 裡。</aside>
+</section>
+
+<!-- 11. 結尾 -->
+<section data-background-color="#0b6e4f">
+  <h2 style="color:#fff">示範結束</h2>
+  <p style="color:#d7eee5">下一步：換成正式教材內容</p>
+  <p style="color:#d7eee5;font-size:.55em">reveal.js 6.0.2・MIT 授權・github.com/hakimel/reveal.js</p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js" integrity="sha384-UilXW7W77EPIY5TmQGBrjhBPcfX40NqGwuIC8DGs6OeGTCxKy36B+DiOXtfqgk9S" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/markdown.js" integrity="sha384-J3U2K8/IFAwjPLyP5bTQZg3LzLbUxeqRxfiV4bpwjO6k5yv5br35eXGGKbMi+sQW" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/highlight.js" integrity="sha384-Hu5Et6ig8WykZO/HryhvXlqMZc6g2Fcp+UnHZWh+IbbV1Y6ZdJ6R6f+sYcaKVlNx" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js" integrity="sha384-XUVoTb/UbE06yoCUaqswCPKSUvPq3q4heijGsemnUSS/JEgW1lNnK0rKlNwjuz7O" crossorigin="anonymous"></script>
+<script>
+{
+  // postMessage API 只在「講者畫面內的預覽框」啟用：
+  // 必須是 ?receiver 網址、被嵌在 iframe 中、且外層頁面同來源。
+  // 其他情況（例如被外部網站嵌入）一律關閉，避免跨來源操控簡報。
+  const isSpeakerPreview = (() => {
+    if (!/receiver/i.test(window.location.search)) return false;
+    if (window.self === window.top) return false;
+    try { return window.parent.location.origin === window.location.origin; }
+    catch (e) { return false; }
+  })();
+
+  if (typeof Reveal === 'undefined') {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<p style="padding:24px;font:16px sans-serif">簡報程式載入失敗，請確認網路連線後重新整理。</p>');
+  } else {
+    Reveal.initialize({
+      hash: false,
+      controls: true,
+      progress: true,
+      slideNumber: 'c/t',
+      center: true,
+      transition: 'slide',
+      postMessage: isSpeakerPreview,
+      postMessageEvents: false,
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  }
+}
+</script>
+</body>
+</html>
