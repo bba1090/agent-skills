@@ -10,6 +10,8 @@
 | Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.12.1（commit `e133001`，2026-11-30） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
 | Emil Kowalski Skills（5 個） | `.claude/skills/emil-design-eng/`、`gestures/`、`mobile-native/`、`review-animations/`、`choreograph/` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | commit `cdc447a`（2026-11-29） | MIT（見 `.claude/skills/LICENSE-emil-skills`） |
 
+| Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.0（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼 |
+
 ## UI/UX Pro Max 精簡說明
 
 - 只保留執行需要的檔案：`SKILL.md`、`scripts/`（5 支 Python）、`data/`（CSV／JSON）、`references/`。
@@ -43,3 +45,11 @@
 ## 更新方式
 
 請 Claude 重新從原始儲存庫下載、做資安檢查後再更新，不直接覆蓋。
+
+## Reveal.js Presentation 說明
+
+- 自訂 Markdown 技能，適用於企業簡報、互動教材、制度宣導、數據報告及操作教學。
+- Codex：使用 `$reveal-presentation`；將 `.agents/skills/reveal-presentation/` 保留於專案根目錄下的技能目錄，或安裝至 `~/.agents/skills/`。
+- Claude Code：使用 `/reveal-presentation`；專案技能位於 `.claude/skills/reveal-presentation/`，個人技能可安裝至 `~/.claude/skills/`。
+- GitHub 儲存庫本身是技能來源，不保證所有對話或專案自動載入；須將技能目錄同步至相應執行環境。
+- 兩個 SKILL.md 應保持同步。此技能只包含文字規範，不包含執行腳本、外部下載程序、企業內部資訊或 Reveal.js 套件；實際使用時查證並鎖定官方套件版本，依授權與資安規範使用。
