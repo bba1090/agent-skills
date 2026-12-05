@@ -1,6 +1,6 @@
 # agent-skills
 
-個人使用的 Agent Skills 集合，連結到 Claude 對話後自動載入。
+個人使用的 Agent Skills 集合，支援 Claude Code 與 Codex；依各技能的目錄與執行環境載入。
 
 ## 收錄
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | UI/UX Pro Max | `.claude/skills/ui-ux-pro-max/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 2.15.0（commit `8dcc92c`，2026-11-30） | MIT（見該資料夾 LICENSE） |
 | Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.12.1（commit `e133001`，2026-11-30） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
-| Emil Kowalski Skills（9 個） | `.claude/skills/emil-design-eng/`、`gestures/`、`mobile-native/`、`review-animations/`、`choreograph/`、`pick-ui-library/`、`ask-emil/`、`animate/`、`improve-animations/` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 前 5 個：commit `cdc447a`（2026-11-29）；後 4 個：commit `f2a50de`（2026-12-02）；2026-12-05 比對前 5 個與 `f2a50de` 內容相同 | MIT（見 `.claude/skills/LICENSE-emil-skills`） |
+| Emil Kowalski Skills（12 個） | `.claude/skills/`、`.agents/skills/`（見下方清單） | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 前 5 個：commit `cdc447a`；其餘 7 個：commit `f2a50de`（2026-12-02） | MIT（兩個技能根目錄均附 `LICENSE-emil-skills`） |
 
 | Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.1（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼（範本以 CDN＋SRI 載入） |
 
@@ -32,7 +32,7 @@
 
 ## Emil Kowalski Skills 說明
 
-- 原套件目前共 20 個 skill（2026-12-02 新增 `fix-layout-shift`），收錄 9 個動效／介面相關的：
+- 原套件目前共 20 個 skill（2026-12-02 新增 `fix-layout-shift`），收錄 12 個動效／介面相關的：
   - `emil-design-eng`：主技能，介面細節與動畫決策
   - `gestures`：拖曳、滑動、抽屜等手勢
   - `mobile-native`：讓網頁在手機上更像原生 App
@@ -42,7 +42,10 @@
   - `ask-emil`：導覽技能，判斷該用哪個 Emil 技能（2026-12-05 加入）
   - `animate`：從零做一個動畫，依序決定要不要動、曲線、時間、中斷與離場（含 `RECIPES.md`，2026-12-05 加入）
   - `improve-animations`：盤點整個專案的動畫，產出改善計畫（含 `AUDIT.md`、`PLAN-TEMPLATE.md`，2026-12-05 加入）
-- 未修改任何原始檔內容。
+  - `break-ui`：用合成極端資料驗證表單、表格與畫面（含 `CATALOG.md`）
+  - `remove-animations`：移除高頻操作及無實際用途的動畫
+  - `animation-performance`：檢查掉幀與動畫渲染效能
+- 未修改任何原始檔內容；Codex 與 Claude Code 使用相同的 Markdown 與參考文件。
 - 全部是 Markdown 文件，沒有可執行程式。
 - 資安檢查（2026-12-05，新增 4 個）：只有說明文件與參考連結，沒有下載指令、腳本或把資料往外傳送的內容。
 - 注意：
@@ -51,6 +54,15 @@
   - `animate` 也會引用未收錄的 `animate-expo`（React Native）、`find-animation-opportunities`。
   - `improve-animations` 不改原始碼，只會在專案中建立 `plans/`（若已存在則用 `animation-plans/`）資料夾放改善計畫。
 - 未收錄：`fix-layout-shift` 附有在瀏覽器執行的測試腳本（`scripts/shifts.cjs`），性質與其他純文件技能不同，暫不加入。
+
+### Codex / Claude Code 調用與企業專案注意事項
+
+- Codex：將所需的完整技能資料夾同步至目標專案根目錄的 `.agents/skills/`，或個人 `~/.agents/skills/`；可明確輸入 `$emil-design-eng`、`$mobile-native`、`$break-ui`、`$improve-animations` 等。
+- Claude Code：使用 `.claude/skills/` 內相同技能，如 `/emil-design-eng`、`/mobile-native`。請依實際工具版本確認已載入技能。
+- 建議新專案用 `emil-design-eng`，手機介面用 `mobile-native`，既有系統先用 `improve-animations` 或 `review-animations` 審查，最後用 `break-ui` 與 `animation-performance` 驗收；不必每次載入全部技能。
+- 技能庫 GitHub 儲存庫只是共用來源，並不會自動安裝到所有專案或本機。同步時保留各資料夾參考文件及 MIT 授權；兩套目錄應保持相同。未收錄的上游技能不要假設已安裝。
+- 企業 HR 專案以既有 AGENTS.md、個資保護、資安及業務邏輯為優先；介面優化不得擅改權限、資料庫或業務規則。使用虛構測試資料，不使用真實員工資料；任何修改、外部依賴、連線、部署或測試腳本執行，須符合專案授權與安全規範。
+- 本次同步保留既有九項的原始 Git blob，新增三項取自固定上游版本 `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`，均為 Markdown；沒有安裝 npm 套件或執行範例程式。未進行實際瀏覽器／Codex 執行驗證。
 
 ## 更新方式
 
