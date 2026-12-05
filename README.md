@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | UI/UX Pro Max | `.claude/skills/ui-ux-pro-max/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 2.15.0（commit `8dcc92c`，2026-11-30） | MIT（見該資料夾 LICENSE） |
 | Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.12.1（commit `e133001`，2026-11-30） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
-| Emil Kowalski Skills（5 個） | `.claude/skills/emil-design-eng/`、`gestures/`、`mobile-native/`、`review-animations/`、`choreograph/` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | commit `cdc447a`（2026-11-29） | MIT（見 `.claude/skills/LICENSE-emil-skills`） |
+| Emil Kowalski Skills（9 個） | `.claude/skills/emil-design-eng/`、`gestures/`、`mobile-native/`、`review-animations/`、`choreograph/`、`pick-ui-library/`、`ask-emil/`、`animate/`、`improve-animations/` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 前 5 個：commit `cdc447a`（2026-11-29）；後 4 個：commit `f2a50de`（2026-12-02）；2026-12-05 比對前 5 個與 `f2a50de` 內容相同 | MIT（見 `.claude/skills/LICENSE-emil-skills`） |
 
 | Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.1（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼（範本以 CDN＋SRI 載入） |
 
@@ -32,15 +32,25 @@
 
 ## Emil Kowalski Skills 說明
 
-- 原套件共 19 個 skill，只挑 5 個動效／手機互動相關的：
+- 原套件目前共 20 個 skill（2026-12-02 新增 `fix-layout-shift`），收錄 9 個動效／介面相關的：
   - `emil-design-eng`：主技能，介面細節與動畫決策
   - `gestures`：拖曳、滑動、抽屜等手勢
   - `mobile-native`：讓網頁在手機上更像原生 App
   - `review-animations`：依 `STANDARDS.md` 審查動畫
   - `choreograph`：多元素依序進場的編排（另兩個 skill 會引用它）
+  - `pick-ui-library`：依需求挑選前端套件（2026-12-05 加入）
+  - `ask-emil`：導覽技能，判斷該用哪個 Emil 技能（2026-12-05 加入）
+  - `animate`：從零做一個動畫，依序決定要不要動、曲線、時間、中斷與離場（含 `RECIPES.md`，2026-12-05 加入）
+  - `improve-animations`：盤點整個專案的動畫，產出改善計畫（含 `AUDIT.md`、`PLAN-TEMPLATE.md`，2026-12-05 加入）
 - 未修改任何原始檔內容。
 - 全部是 Markdown 文件，沒有可執行程式。
-- 注意：`gestures` 預設建議用 React 套件（Base UI Drawer），也會引用未收錄的 `pick-ui-library`。單一 HTML 檔的專案使用時，請交代「不用套件、自己寫」。
+- 資安檢查（2026-12-05，新增 4 個）：只有說明文件與參考連結，沒有下載指令、腳本或把資料往外傳送的內容。
+- 注意：
+  - `gestures`、`pick-ui-library` 預設建議用 React 套件（如 Base UI Drawer）。單一 HTML 檔的專案使用時，請交代「不用套件、自己寫」。
+  - `ask-emil` 會提到原套件全部 20 個技能，可能推薦本儲存庫未收錄的（如 `animate-expo`、`find-animation-opportunities`、`fix-layout-shift`），這些需另外加入才能用。
+  - `animate` 也會引用未收錄的 `animate-expo`（React Native）、`find-animation-opportunities`。
+  - `improve-animations` 不改原始碼，只會在專案中建立 `plans/`（若已存在則用 `animation-plans/`）資料夾放改善計畫。
+- 未收錄：`fix-layout-shift` 附有在瀏覽器執行的測試腳本（`scripts/shifts.cjs`），性質與其他純文件技能不同，暫不加入。
 
 ## 更新方式
 
