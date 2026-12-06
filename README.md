@@ -9,8 +9,20 @@
 | UI/UX Pro Max | `.claude/skills/ui-ux-pro-max/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 2.15.0（commit `8dcc92c`，2026-11-30） | MIT（見該資料夾 LICENSE） |
 | Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.12.1（commit `e133001`，2026-11-30） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
 | Emil Kowalski Skills（12 個） | `.claude/skills/`、`.agents/skills/`（見下方清單） | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 前 5 個：commit `cdc447a`；其餘 7 個：commit `f2a50de`（2026-12-02） | MIT（兩個技能根目錄均附 `LICENSE-emil-skills`） |
-
 | Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.1（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼（範本以 CDN＋SRI 載入） |
+| DESIGN.md Library | `.claude/skills/design-md-library/`、`.agents/skills/design-md-library/` | 自訂技能＋[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 設計庫 | 1.0；設計庫 commit `dd50aa8`（2026-12-03） | 設計庫 MIT（見 `library/LICENSE-awesome-design-md`） |
+
+## DESIGN.md Library 說明
+
+- 收錄上游全部 134 套 DESIGN.md（約 5MB），原檔未修改，放在 `library/`。
+- 自訂部分：`SKILL.md`（選風格、讀檔、套用、搭配其他技能、混搭、中文化、可及性、品牌與資安界線）與 `index.md`（134 套中文分類目錄，◆ 標示附 YAML 設計數值的新版格式）。
+- 與現有技能的關係：impeccable 開工時會讀專案根目錄的 DESIGN.md，把選定的風格複製過去即可接上；ui-ux-pro-max 補 UX 與可及性規則；reveal-presentation 可把色彩字型轉成主題變數。
+- Codex：`$design-md-library`；Claude Code：`/design-md-library`。兩份資料夾內容相同。
+- 資安檢查（2026-12-06）：只有 .md 檔與 LICENSE，沒有腳本、下載程序或外傳資料的內容。少數檔案描述原網站上的安裝指令文字（如 ollama、opencode.ai），屬畫面描述，技能已規定不得執行。
+- 注意：
+  - 只學風格，不使用各品牌的 Logo、名稱、標準字與專屬字型；不做會被誤認為品牌官方的頁面。
+  - 檔案中的字型多為品牌專屬或英文字型，技能已規定改用開源字型並調整中文行高、字距、字重。
+  - 上游部分檔案的預覽頁已移到 getdesign.md，本庫不含預覽 HTML。
 
 | Enterprise UI Design | `.agents/skills/enterprise-ui-design/`、`.claude/skills/enterprise-ui-design/` | 自訂技能；參考 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 1.0（2026-12-06） | 自訂 Markdown，未轉載上游內容；上游專案標示 MIT |
 
