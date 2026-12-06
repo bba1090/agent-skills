@@ -12,6 +12,8 @@
 
 | Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.1（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼（範本以 CDN＋SRI 載入） |
 
+| Enterprise UI Design | `.agents/skills/enterprise-ui-design/`、`.claude/skills/enterprise-ui-design/` | 自訂技能；參考 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 1.0（2026-12-06） | 自訂 Markdown，未轉載上游內容；上游專案標示 MIT |
+
 ## UI/UX Pro Max 精簡說明
 
 - 只保留執行需要的檔案：`SKILL.md`、`scripts/`（5 支 Python）、`data/`（CSV／JSON）、`references/`。
@@ -80,3 +82,11 @@
   - Reveal.js 6.x 檔案路徑、SRI 雜湊自行計算與驗證方式、中文字型設定
   - postMessage 只在講者畫面預覽框開啟的加固寫法與驗收方式
   - 講者畫面與 claude.ai 私人網頁的部署限制
+
+## Enterprise UI Design 說明
+
+- Codex：`$enterprise-ui-design`；Claude Code：`/enterprise-ui-design`。依既有同步方式將完整技能資料夾放入相應技能目錄。
+- 提供通用 DESIGN.md 範本、六種企業介面模式及上游來源使用限制，與既有 UI/UX Pro Max、Impeccable、Emil 技能協作。保留既有設計、業務規則、權限與資安優先順序。
+- 兩套目錄內容相同。新增檔案皆為自訂 Markdown，不含可執行程式、企業內部資料、第三方品牌資產、下載腳本或套件；未直接轉載上游規範，無自動同步或自動外連。
+- 上游部分品牌文件需外部服務，實際取用前須確認授權、可取得性及版本。不宣稱所有文件免費，也不聲稱通用範本為正式企業品牌規範。
+- 儲存庫只是技能來源，並不代表所有 Codex / Claude Code 專案已自動安裝；實際執行與瀏覽器驗收仍待專案測試。
