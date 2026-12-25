@@ -7,7 +7,7 @@
 | Skill | 位置 | 來源 | 版本 | 授權 |
 |---|---|---|---|---|
 | UI/UX Pro Max | `.claude/skills/ui-ux-pro-max/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 2.15.0（commit `8dcc92c`，2026-11-30） | MIT（見該資料夾 LICENSE） |
-| Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.12.1（commit `e133001`，2026-11-30） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
+| Impeccable | `.claude/skills/impeccable/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.13.21（commit `baf94cc`，2026-12-25） | Apache 2.0（見該資料夾 LICENSE、NOTICE.md） |
 | Emil Kowalski Skills（12 個） | `.claude/skills/`、`.agents/skills/`（見下方清單） | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 前 5 個：commit `cdc447a`；其餘 7 個：commit `f2a50de`（2026-12-02） | MIT（兩個技能根目錄均附 `LICENSE-emil-skills`） |
 | Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.1（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼（範本以 CDN＋SRI 載入） |
 | DESIGN.md Library | `.claude/skills/design-md-library/`、`.agents/skills/design-md-library/` | 自訂技能＋[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 設計庫 | 1.0；設計庫 commit `dd50aa8`（2026-12-03） | 設計庫 MIT（見 `library/LICENSE-awesome-design-md`） |
@@ -35,14 +35,19 @@
 
 ## Impeccable 說明
 
-- 完整保留官方技能資料夾：`SKILL.md`、`reference/`（51 份參考文件）、`scripts/`（含 `data/font-index.json` 字型索引）。
+- 完整保留官方技能資料夾：`SKILL.md`、`reference/`（49 份參考文件）、`scripts/`（含 `data/font-index.json` 字型索引）。
 - 另附原儲存庫的 `LICENSE`、`NOTICE.md`（Apache 2.0 要求轉載時保留）。
 - 未修改任何原始檔內容。
 - 常用指令：`/impeccable init`（建立設計基準）、`shape`（先規劃）、`audit`／`critique`（審查）、`polish`／`distill`（收尾、簡化）。
-- 資安檢查（2026-12-01）：
+- 2026-12-26 由 4.12.1 更新至 4.13.21：上游已移除 `foundations` 指令，`reference/foundations.md` 一併刪除。
+- 未啟用自動 hook（本儲存庫沒有 hook 設定檔）。
+- 資安檢查（2026-12-26，4.13.21）：
   - `scripts/impeccable` 啟動器會從 `github.com/pbakaus/impeccable/releases` 下載輔助程式，並以 `scripts/engine-checksums.txt` 的 SHA-256 核對，不符就不執行。下載失敗時技能會改為直接讀文件，核心功能仍可用。
   - `scripts/live-browser*.js` 只連本機 localhost，且有 token 驗證。
-  - 未發現把資料往外傳送的程式碼。
+  - 實測：檢查碼相符才執行；故意改錯檢查碼時會拒絕執行。
+  - 輔助程式會連 `impeccable.style`：檢查新版，以及產生設計方向時取得題材（送出範圍、隨機代碼、模式、平台等參數）。
+  - 使用統計預設不送，須使用者明確同意；要全部關閉可設 `IMPECCABLE_NO_TELEMETRY=1`，要連更新檢查與題材請求都停用可設 `IMPECCABLE_OFFLINE=1`。
+  - 限制：依上游原始碼與說明判讀，未反組譯已編譯的輔助程式。
 
 ## Emil Kowalski Skills 說明
 
