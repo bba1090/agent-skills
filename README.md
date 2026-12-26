@@ -11,6 +11,7 @@
 | Emil Kowalski Skills（12 個） | `.claude/skills/`、`.agents/skills/`（見下方清單） | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 前 5 個：commit `cdc447a`；其餘 7 個：commit `f2a50de`（2026-12-02） | MIT（兩個技能根目錄均附 `LICENSE-emil-skills`） |
 | Reveal.js Presentation | `.agents/skills/reveal-presentation/`、`.claude/skills/reveal-presentation/` | 自訂技能；[Reveal.js 官方框架](https://github.com/hakimel/reveal.js) | 1.1（2026-12-04） | Reveal.js 框架為 MIT；本技能未轉載框架程式碼（範本以 CDN＋SRI 載入） |
 | DESIGN.md Library | `.claude/skills/design-md-library/`、`.agents/skills/design-md-library/` | 自訂技能＋[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 設計庫 | 1.0；設計庫 commit `dd50aa8`（2026-12-03） | 設計庫 MIT（見 `library/LICENSE-awesome-design-md`） |
+| Carl Design（11 個） | `.claude/skills/`、`.agents/skills/`（見下方清單） | [LearnPrompt/carl-design](https://github.com/LearnPrompt/carl-design) | commit `8ff9579`（2026-12-23） | MIT（兩個技能根目錄均附 `LICENSE-carl-design`） |
 
 ## DESIGN.md Library 說明
 
@@ -82,6 +83,28 @@
 - 技能庫 GitHub 儲存庫只是共用來源，並不會自動安裝到所有專案或本機。同步時保留各資料夾參考文件及 MIT 授權；兩套目錄應保持相同。未收錄的上游技能不要假設已安裝。
 - 企業 HR 專案以既有 AGENTS.md、個資保護、資安及業務邏輯為優先；介面優化不得擅改權限、資料庫或業務規則。使用虛構測試資料，不使用真實員工資料；任何修改、外部依賴、連線、部署或測試腳本執行，須符合專案授權與安全規範。
 - 本次同步保留既有九項的原始 Git blob，新增三項取自固定上游版本 `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`，均為 Markdown；沒有安裝 npm 套件或執行範例程式。未進行實際瀏覽器／Codex 執行驗證。
+
+## Carl Design 說明
+
+- 影像創作技能合集（原文為簡體中文），上游 11 個技能全部收錄（2026-12-27）：
+  - `carl-design`：統一入口，依素材與需求分流；設定為不自動觸發，須以 `/carl-design` 呼叫
+  - `ai-film-director`：完整導演方案
+  - `cinematic-realism`：寫實影像的人物、表演、鏡頭與聲音
+  - `animation-director`：手繪、定格、實驗動畫
+  - `kling-anime`：可靈 4.5 Preview 二維手繪短片提示語
+  - `film-review`：成片審查
+  - `color-logic`：配色分析與調整
+  - `video-redub`：影片重配音與聲音設計提示語（Seed Audio 1.5）
+  - `voice-acting`：台詞情緒標籤（Seed TTS 3.0）
+  - `blender-4k-world`：Blender 4K 三維場景（需 Blender）
+  - `hyper3d-asset-workflow`：3D 低模、骨骼綁定與匯出驗收（需 Hyper3D）
+- 未修改任何原始檔內容；兩套目錄內容相同。未收錄示範圖片、案例與上游 README。
+- 主要產出方案與提示語；實際生成影片、聲音或 3D 模型須另用外部服務，可能收費。
+- `carl-design` 會提到 `carl-content-skills`，該套件未收錄。
+- 資安檢查（2026-12-27）：
+  - 只有 3 支 Python 腳本：`check_blender_env.py`（環境檢查）、`extract_video_context.py`（影片抽幀與擷取音訊）、`validate_tts_tags.py`（標籤驗證）。
+  - 只使用 Python 內建函式庫，會呼叫本機程式（如 Blender、ffmpeg、swift）；未發現連網、索取金鑰或外傳資料的程式碼。
+  - 限制：為原始碼判讀，未以實際影片或 Blender 測試。
 
 ## 更新方式
 
